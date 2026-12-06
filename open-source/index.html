@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Merged GitHub Actions improvements for open-source projects, starting with sharkdp/bat.">
+  <title>Open-source work | Nuberio</title>
+  <link rel="canonical" href="https://ci.nuberio.com/open-source/">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="preload" href="../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://nuberio.com/">
+        <img src="../assets/nuberio-logo.png" alt="Nuberio" width="133" height="34">
+      </a>
+      <nav class="desktop-nav" aria-label="Main">
+        <ul class="nav-list" role="list">
+          <li><a href="../">Home</a></li>
+          <li><a href="../ci-sprint/">CI sprint</a></li>
+          <li><a href="../open-source/" aria-current="page">Open-source work</a></li>
+          <li><a href="../sample-report/">Sample report</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+          <ul class="nav-list" role="list">
+            <li><a href="../">Home</a></li>
+            <li><a href="../ci-sprint/">CI sprint</a></li>
+            <li><a href="../open-source/" aria-current="page">Open-source work</a></li>
+            <li><a href="../sample-report/">Sample report</a></li>
+            <li><a href="../about/">About</a></li>
+            <li><a href="../contact/">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap hero" aria-labelledby="work-title">
+      <h1 id="work-title">Open-source work</h1>
+      <p class="lede">Here are GitHub Actions changes I’ve shipped in public.</p>
+      <div class="repo-list flow-gap">
+        <article class="card repo-card" aria-labelledby="bat-title">
+          <h2 id="bat-title">bat</h2>
+          <a class="repo-name" href="https://github.com/sharkdp/bat">sharkdp/bat</a>
+          <ul class="changes" role="list">
+            <li>
+              <h3><a href="https://github.com/sharkdp/bat/pull/4191">CICD: cancel superseded PR runs</a></h3>
+              <p class="change-meta">#4191 · Merged <time datetime="2026-12-04">4 Dec 2026</time></p>
+              <p>A new commit cancels the older in-progress CI run for the same pull request. Branch and release tag runs keep their existing behavior.</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/sharkdp/bat/pull/3881">CI: pin actions to commit SHAs and declare workflow permissions</a></h3>
+              <p class="change-meta">#3881 · Merged <time datetime="2026-12-03">3 Dec 2026</time></p>
+              <p>Each action runs from a specific commit instead of a movable tag or branch. Workflow tokens have read-only contents access by default, with write access where the release build needs it.</p>
+            </li>
+          </ul>
+          <p class="repo-note">Measured results will be added once enough runs have accumulated.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p class="wrap">© 2026 Nitesh Bhavsar · <a href="https://nuberio.com/">Nuberio</a></p>
+  </footer>
+</body>
+</html>
