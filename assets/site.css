@@ -411,3 +411,17 @@ main[id] { scroll-margin-top: 4.5rem; }
   /* The Nuberio logo is dark navy; show it in white on the dark header. */
   .brand img { filter: brightness(0) invert(1); }
 }
+
+/* Pricing and front-door sections (9 Dec 2026). Colours use the shared variables, so dark mode follows automatically. */
+.subhead { margin-top: 2rem; font-size: 1.25rem; }
+.next-steps { margin-top: 1rem; padding-left: 1.5rem; }
+.next-steps li + li { margin-top: .75rem; }
+.price-list { display: grid; gap: 1.5rem; margin-top: 2rem; padding: 0; list-style: none; }
+.price-list > li { padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.price-list h3 { font-size: 1.25rem; }
+.price-line { margin-top: .35rem; font-size: 1.0625rem; }
+.price-list p + p { margin-top: .35rem; }
+.fine-print { margin-top: .75rem; color: var(--muted-foreground); font-size: .9375rem; }
+.secondary-heading { font-size: 1.375rem; }
+.secondary-text { color: var(--muted-foreground); }
+.secondary-text p + p { margin-top: .75rem; }
