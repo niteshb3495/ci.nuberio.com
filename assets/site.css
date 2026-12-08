@@ -163,7 +163,7 @@ a:hover { text-decoration-thickness: .13em; }
   background: var(--card);
 }
 
-main[id] { scroll-margin-top: 4.5rem; }
+main[id], section[id] { scroll-margin-top: 4.5rem; }
 
 .hero { padding-block: 4rem 5rem; }
 
