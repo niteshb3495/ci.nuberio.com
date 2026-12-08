@@ -1,0 +1,49 @@
+# Rebuilds the "Open-source contributions" list on /open-source/ once a day.
+# Reads the public GitHub REST API without a token and uses no AI. The only
+# write is a commit of the regenerated data and page back to the branch this
+# workflow runs on, made with the built-in GITHUB_TOKEN. It does not deploy.
+#
+# Scheduled workflows only run on the default branch (main), so this takes
+# effect only after the preview branch is merged into main.
+name: Update open-source contributions
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 06:17 Berlin in winter (CET), 07:17 in summer (CEST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-contributions
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit the rebuilt list; nothing else is written
+    steps:
+      - name: Check out this branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Refresh pull request statuses from the public GitHub API
+        run: python3 scripts/update_contributions.py
+
+      - name: Commit the rebuilt list if it changed
+        run: |
+          if git diff --quiet -- data/contributions.json open-source/index.html; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/contributions.json open-source/index.html
+          git commit -m "Update open-source contribution statuses"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

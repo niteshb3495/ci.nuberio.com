@@ -318,3 +318,96 @@ main[id] { scroll-margin-top: 4.5rem; }
   .hero { padding-top: 6rem; }
   h1 { font-size: 3.75rem; line-height: 1; }
 }
+
+/* Open-source contributions (generated list) */
+.contrib-list, .writing-list { padding: 0; list-style: none; }
+.contrib-list { display: grid; max-width: 49rem; gap: 1rem; margin-top: 2.5rem; }
+.contrib-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+.contrib-top .repo-name { margin-top: 0; }
+.contrib-title { margin-top: .75rem; font-size: 1.125rem; }
+.contrib-summary { margin-top: .35rem; color: var(--muted-foreground); font-size: .9375rem; }
+.contrib-meta, .contrib-checked, .contrib-note {
+  color: var(--muted-foreground);
+  font-family: var(--mono);
+  font-size: .8125rem;
+}
+.contrib-meta { margin-top: .75rem; }
+.contrib-checked { margin-top: 1rem; }
+.contrib-note { margin-top: 1.5rem; max-width: 49rem; font-family: var(--body); font-size: .875rem; }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: .125rem .625rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  color: var(--foreground);
+  font: 500 .75rem/1.5 var(--mono);
+  white-space: nowrap;
+}
+.status-merged { border-color: var(--brand-teal); }
+.status-review { border-color: var(--primary); }
+.status-closed { color: var(--muted-foreground); }
+
+/* Writing (RunbookDaily posts) */
+.writing-list { max-width: 49rem; margin-top: 2rem; }
+.writing-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--border);
+}
+.writing-list a { font-family: var(--display); font-weight: 600; }
+.writing-list time { color: var(--muted-foreground); font: .8125rem var(--mono); white-space: nowrap; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/*
+ * Dark mode, following the visitor's system setting.
+ * Colours come from the nuberio.com snapshot (s.css, nub.html): nuberio.com has
+ * no site-wide dark theme, so the dark palette reuses the colours of its dark
+ * demo band (#0d0d0d background, #111 frame, white text, zinc-400/500 text,
+ * zinc-700/800 borders) plus the shared brand tokens (--primary #1a6bff,
+ * --brand-teal #1b998b).
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #0d0d0d;
+    --foreground: #fff;
+    --card: #111;
+    --border: #27272a;
+    --muted: #27272a;
+    --muted-foreground: #9f9fa9;
+    --primary: #1a6bff;
+    --primary-foreground: #fff;
+    --brand-teal: #1b998b;
+    --ring: #7dd3fc;
+
+    /* Lightened primary so normal-size links stay AA on the dark background. */
+    --link: #7dd3fc;
+    --primary-hover: #155edc;
+    --step-bg: #1e293b;
+  }
+
+  .step-number { background: var(--step-bg); }
+
+  /* The Nuberio logo is dark navy; show it in white on the dark header. */
+  .brand img { filter: brightness(0) invert(1); }
+}

@@ -1,0 +1,55 @@
+{
+  "_comment": "Source list for the 'Open-source contributions' section on /open-source/. 'summary' and 'saving' are written by hand and never changed by the script; status, merged, dates and 'last_checked' are refreshed by scripts/update_contributions.py from the public GitHub API. Set 'saving' only to a measured figure verified in oss-fixes/evidence/. Bat is left empty on purpose until the rerun around 20 Dec 2026.",
+  "author": "niteshb3495",
+  "last_checked": "2026-12-08",
+  "contributions": [
+    {
+      "repo": "sharkdp/bat",
+      "number": 4191,
+      "url": "https://github.com/sharkdp/bat/pull/4191",
+      "summary": "Cancel a pull request’s older in-progress CI run when a new commit is pushed to it, while branch and release tag runs keep their existing behaviour.",
+      "saving": "",
+      "title": "CICD: cancel superseded PR runs",
+      "status": "Merged",
+      "merged": "2026-12-04",
+      "closed": null,
+      "last_updated": "2026-12-04"
+    },
+    {
+      "repo": "rs/zerolog",
+      "number": 852,
+      "url": "https://github.com/rs/zerolog/pull/852",
+      "summary": "Cancel a pull request’s older in-progress Test run when a new commit is pushed, with a read-only workflow token for the test job.",
+      "saving": "",
+      "title": "ci: cancel superseded PR runs",
+      "status": "In review",
+      "merged": null,
+      "closed": null,
+      "last_updated": "2026-12-04"
+    },
+    {
+      "repo": "rrrene/credo",
+      "number": 1326,
+      "url": "https://github.com/rrrene/credo/pull/1326",
+      "summary": "Update outdated actions/checkout references (v3 and master) to v4 and replace the deprecated ::set-output command with $GITHUB_OUTPUT.",
+      "saving": "",
+      "title": "CI: update deprecated checkout refs and replace set-output",
+      "status": "In review",
+      "merged": null,
+      "closed": null,
+      "last_updated": "2026-12-06"
+    },
+    {
+      "repo": "phoenixframework/phoenix_live_view",
+      "number": 4526,
+      "url": "https://github.com/phoenixframework/phoenix_live_view/pull/4526",
+      "summary": "Cancel a pull request’s older in-progress CI run when a new commit is pushed, leaving push, tag and manual runs alone.",
+      "saving": "",
+      "title": "CI: cancel superseded PR runs",
+      "status": "Closed",
+      "merged": null,
+      "closed": "2026-12-07",
+      "last_updated": "2026-12-07"
+    }
+  ]
+}
