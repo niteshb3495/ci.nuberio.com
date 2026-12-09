@@ -60,7 +60,10 @@
               <li>Up to five GitHub Actions workflows in one repo</li>
               <li>Caching and flaky-test triage</li>
               <li>Runner sizing and wasted minutes</li>
-              <li>Security hardening with pinned actions and least-privilege permissions</li>
+              <li>
+                <strong>CI security check:</strong> I look for actions pinned to a tag instead of a full commit SHA, token permissions wider than the workflow needs, and risky <code>pull_request_target</code> and comment-triggered workflows that run code from forks with access to secrets. I also check AI agent workflows (Claude Code, Codex, Copilot, GitHub Agentic Workflows) that untrusted users can trigger, that are unpinned, or that have no timeouts or concurrency limits.
+                <p class="fine-print">Since 2 December 2026, GitHub Actions blocks <code>pull_request_target</code> workflows by default in affected public repositories, unless an event policy explicitly allows them. The same security checks are part of the CI Review. Tested on real public workflows in Dec 2026.</p>
+              </li>
             </ul>
           </section>
           <section>
@@ -101,7 +104,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <p class="wrap">© 2026 Nitesh Bhavsar · <a href="https://nuberio.com/">Nuberio</a></p>
+    <p class="wrap">© 2026 Nitesh Bhavsar · <a href="https://nuberio.com/">Nuberio</a> · <a href="../privacy/">Privacy</a></p>
   </footer>
 </body>
 </html>

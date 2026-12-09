@@ -96,6 +96,25 @@
         <p class="section-link"><a href="ci-sprint/">See what’s included in the CI sprint</a></p>
       </div>
     </section>
+    <section class="section" aria-labelledby="ci-security">
+      <div class="wrap">
+        <h2 id="ci-security">CI security check</h2>
+        <div class="measure">
+          <p>Since 2 December 2026, GitHub Actions blocks <code>pull_request_target</code> workflows by default in affected public repositories, unless an event policy explicitly allows them. It’s a good moment to check whether untrusted code can still run with access to your secrets.</p>
+          <p>I check your GitHub Actions workflows for:</p>
+          <ul>
+            <li>Actions pinned to a tag instead of a full commit SHA</li>
+            <li>Token permissions wider than the workflow needs</li>
+            <li>Risky <code>pull_request_target</code> and comment-triggered workflows that run code from forks with access to secrets</li>
+            <li>AI agent workflows (Claude Code, Codex, Copilot, GitHub Agentic Workflows) that untrusted users can trigger, that are unpinned, or that have no timeouts or concurrency limits</li>
+          </ul>
+          <p>The security check is part of the CI Review and the CI sprint. Tested on real public workflows in Dec 2026.</p>
+        </div>
+        <div class="actions">
+          <a class="button button-primary" href="mailto:nitesh@nuberio.com">Book a Free 20-min CI check</a>
+        </div>
+      </div>
+    </section>
     <section class="section" aria-labelledby="prices-title">
       <div class="wrap">
         <h2 id="prices-title">Prices</h2>
@@ -161,7 +180,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <p class="wrap">© 2026 Nitesh Bhavsar · <a href="https://nuberio.com/">Nuberio</a></p>
+    <p class="wrap">© 2026 Nitesh Bhavsar · <a href="https://nuberio.com/">Nuberio</a> · <a href="/privacy/">Privacy</a></p>
   </footer>
 </body>
 </html>
