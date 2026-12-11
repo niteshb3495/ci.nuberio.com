@@ -344,6 +344,7 @@ main[id], section[id] { scroll-margin-top: 4.5rem; }
 .status {
   display: inline-flex;
   align-items: center;
+  gap: .35em;
   padding: .125rem .625rem;
   border: 1px solid var(--border);
   border-radius: 2rem;
