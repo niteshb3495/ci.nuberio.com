@@ -1,7 +1,7 @@
 {
   "_comment": "Source list for the 'Open-source contributions' section on /open-source/. 'summary' and 'saving' are written by hand and never changed by the script; status, merged, dates and 'last_checked' are refreshed by scripts/update_contributions.py from the public GitHub API. Set 'saving' only to a measured figure verified in oss-fixes/evidence/. Bat is left empty on purpose until the rerun around 20 Dec 2026.",
   "author": "niteshb3495",
-  "last_checked": "2026-12-10",
+  "last_checked": "2026-12-11",
   "contributions": [
     {
       "repo": "sharkdp/bat",
@@ -25,7 +25,7 @@
       "status": "In review",
       "merged": null,
       "closed": null,
-      "last_updated": "2026-12-04"
+      "last_updated": "2026-12-11"
     },
     {
       "repo": "rrrene/credo",
@@ -50,6 +50,30 @@
       "merged": null,
       "closed": "2026-12-07",
       "last_updated": "2026-12-07"
+    },
+    {
+      "repo": "headroomlabs-ai/headroom",
+      "number": 5240,
+      "url": "https://github.com/headroomlabs-ai/headroom/pull/5240",
+      "summary": "Cancel a pull request’s older in-progress devcontainers CI run when a new commit is pushed, while non-PR runs keep a unique concurrency group.",
+      "saving": "",
+      "title": "ci: cancel superseded PR runs in devcontainers",
+      "status": "In review",
+      "merged": null,
+      "closed": null,
+      "last_updated": "2026-12-09"
+    },
+    {
+      "repo": "FreeRDP/FreeRDP",
+      "number": 14567,
+      "url": "https://github.com/FreeRDP/FreeRDP/pull/14567",
+      "summary": "Cancel superseded pull request runs of emscripten and abi-checker and declare read-only contents permissions on both workflows.",
+      "saving": "",
+      "title": "ci: cancel superseded PR runs of emscripten and abi-checker",
+      "status": "In review",
+      "merged": null,
+      "closed": null,
+      "last_updated": "2026-12-11"
     }
   ]
 }

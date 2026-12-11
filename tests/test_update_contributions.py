@@ -43,7 +43,7 @@ class RenderTests(unittest.TestCase):
             ("sharkdp/bat", 4191): pr("closed", merged_at="2026-12-04T03:08:40Z"),
             ("rrrene/credo", 1326): pr("open"),
         }
-        uc.refresh(d, fetch=lambda r, n: fakes[(r, n)], today="2026-12-08")
+        uc.refresh(d, fetch=lambda r, n: fakes.get((r, n), pr("open")), today="2026-12-08")
         out = uc.render(d)
         pos = [out.find(x) for x in ("sharkdp/bat", "rs/zerolog", "rrrene/credo", "phoenixframework/phoenix_live_view")]
         self.assertEqual(pos, sorted(pos))
