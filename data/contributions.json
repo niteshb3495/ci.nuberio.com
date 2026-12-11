@@ -70,8 +70,8 @@
       "summary": "Cancel superseded pull request runs of emscripten and abi-checker and declare read-only contents permissions on both workflows.",
       "saving": "",
       "title": "ci: cancel superseded PR runs of emscripten and abi-checker",
-      "status": "In review",
-      "merged": null,
+      "status": "Merged",
+      "merged": "2026-12-11",
       "closed": null,
       "last_updated": "2026-12-11"
     }
