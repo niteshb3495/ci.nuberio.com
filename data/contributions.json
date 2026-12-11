@@ -22,8 +22,8 @@
       "summary": "Cancel a pull request’s older in-progress Test run when a new commit is pushed, with a read-only workflow token for the test job.",
       "saving": "",
       "title": "ci: cancel superseded PR runs",
-      "status": "In review",
-      "merged": null,
+      "status": "Merged",
+      "merged": "2026-12-11",
       "closed": null,
       "last_updated": "2026-12-11"
     },
