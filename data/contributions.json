@@ -74,18 +74,6 @@
       "merged": "2026-12-11",
       "closed": null,
       "last_updated": "2026-12-11"
-    },
-    {
-      "repo": "fontforge/fontforge",
-      "number": 5973,
-      "url": "https://github.com/fontforge/fontforge/pull/5973",
-      "summary": "Add a concurrency group to the main CI workflow so a new push to a pull request cancels that PR's older in-progress run, while pushes to master and releases are never cancelled.",
-      "saving": "",
-      "title": "ci: cancel superseded PR runs of the CI workflow",
-      "status": "In review",
-      "merged": null,
-      "closed": null,
-      "last_updated": "2026-12-14"
     }
   ]
 }
