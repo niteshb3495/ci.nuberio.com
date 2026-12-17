@@ -426,3 +426,120 @@ main[id], section[id] { scroll-margin-top: 4.5rem; }
 .secondary-heading { font-size: 1.375rem; }
 .secondary-text { color: var(--muted-foreground); }
 .secondary-text p + p { margin-top: .75rem; }
+
+/* Measured results table on the open-source page (hand-written; not touched by the daily update). */
+.results { margin-top: 2.5rem; }
+.results h2 { font-size: 1.375rem; }
+.results-scroll {
+  max-width: 100%;
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.results-table {
+  width: 100%;
+  min-width: 60rem;
+  border-collapse: collapse;
+  font-size: .875rem;
+  line-height: 1.5;
+  text-align: left;
+}
+/* Caption sits under the table box on every screen width. */
+.results-caption {
+  margin-top: .75rem;
+  color: var(--muted-foreground);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.results-table th, .results-table td {
+  padding: .75rem .875rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.results-table thead th {
+  color: var(--muted-foreground);
+  font: 500 .75rem/1.4 var(--mono);
+}
+.results-table thead th.grp {
+  padding-bottom: .25rem;
+  text-align: center;
+  font-size: .8125rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.results-table thead th.sub { padding-top: .25rem; }
+.results-table tbody th {
+  font: 500 .8125rem/1.5 var(--mono);
+  white-space: nowrap;
+}
+.results-table td { font-variant-numeric: tabular-nums; }
+.results-table td time { white-space: nowrap; }
+.results-table td:last-child { min-width: 14rem; color: var(--muted-foreground); }
+
+/* Before: muted. After: accented with the site's teal, so the two read apart at a glance. */
+.results-table .grp-before, .results-table .sub-before, .results-table .cell-before {
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+}
+.results-table .grp-after {
+  color: var(--brand-teal);
+  border-bottom: 2px solid var(--brand-teal);
+}
+.results-table .sub-after, .results-table .cell-after {
+  background: color-mix(in srgb, var(--brand-teal) 8%, var(--card));
+}
+.results-table .cell-after { font-weight: 600; }
+.results-table .grp-before, .results-table .cell-before:first-of-type { border-left: 1px solid var(--border); }
+.results-table .grp-after, .results-table .sub-after:first-of-type, .results-table td.cell-after:nth-of-type(5) { border-left: 1px solid var(--border); }
+.results-table .cell-before { color: var(--muted-foreground); }
+.results-table .cell-pending { font-weight: 400; font-style: italic; }
+.results-table .wf, .results-table .wf-note {
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font: 400 .75rem/1.5 var(--mono);
+}
+.results + .contrib-list { margin-top: 2rem; }
+
+/* Screens narrower than 64rem: stack each row; each metric shows Before and After side by side. */
+@media (max-width: 63.99rem) {
+  .results-scroll { overflow-x: visible; }
+  .results-table, .results-table tbody, .results-table tbody tr, .results-table tbody th, .results-table tbody td { display: block; }
+  .results-table { min-width: 0; }
+  .results-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .results-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 .5rem;
+    padding: .5rem 0 .75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .results-table tbody tr:last-child { border-bottom: 0; }
+  .results-table tbody th, .results-table tbody td { padding: .25rem 1rem; border-bottom: 0; }
+  .results-table tbody th, .results-table tbody td[data-label="Merged"], .results-table tbody td[data-label="Measured"], .results-table tbody td[data-label="Note"] { grid-column: 1 / -1; }
+  .results-table tbody th { padding-top: .5rem; }
+  .results-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted-foreground);
+    font: 500 .6875rem/1.4 var(--mono);
+  }
+  .results-table td.cell-before, .results-table td.cell-after {
+    margin-top: .5rem;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    border-left: 0;
+  }
+  .results-table td.cell-before { margin-left: 1rem; }
+  .results-table td.cell-after { margin-right: 1rem; }
+  /* Pair each metric's Before with its After: overlap row, then cancelled row. */
+  .results-table td[data-label="Before · overlapping runs"] { order: 1; }
+  .results-table td[data-label="After · overlapping runs"] { order: 2; }
+  .results-table td[data-label="Before · outdated runs cancelled"] { order: 3; }
+  .results-table td[data-label="After · outdated runs cancelled"] { order: 4; }
+  .results-table td[data-label="Note"] { order: 5; }
+  .results-table td:last-child { min-width: 0; margin-top: .5rem; }
+}
+
+/* FreeRDP cancelled counts: "per workflow" on its own line on desktop; inline on stacked screens. */
+@media (max-width: 63.99rem) { .results-table .desk-br { display: none; } }
