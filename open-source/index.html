@@ -155,6 +155,15 @@
           </li>
           <li class="card contrib">
             <div class="contrib-top">
+              <a class="repo-name" href="https://github.com/modelcontextprotocol/rust-sdk">modelcontextprotocol/rust-sdk</a>
+              <span class="status status-review">In review</span>
+            </div>
+            <h3 class="contrib-title"><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1697">#1697 ci: cancel superseded PR runs in ci.yml</a></h3>
+            <p class="contrib-summary">Cancel a pull request’s older in-progress CI run when a new commit is pushed, while push and tag runs keep unique concurrency groups.</p>
+            <p class="contrib-meta">Last updated <time datetime="2026-12-18">18 Dec 2026</time></p>
+          </li>
+          <li class="card contrib">
+            <div class="contrib-top">
               <a class="repo-name" href="https://github.com/phoenixframework/phoenix_live_view">phoenixframework/phoenix_live_view</a>
               <span class="status status-closed">Closed <time datetime="2026-12-07">7 Dec 2026</time></span>
             </div>
@@ -163,8 +172,23 @@
             <p class="contrib-meta">Last updated <time datetime="2026-12-07">7 Dec 2026</time></p>
           </li>
         </ul>
-        <p class="contrib-checked">Status checked against GitHub on <time datetime="2026-12-17">17 Dec 2026</time>.</p>
+        <p class="contrib-checked">Status checked against GitHub on <time datetime="2026-12-18">18 Dec 2026</time>.</p>
 <!-- contributions:end -->
+      <section class="issues-adopted" aria-labelledby="issues-adopted-title" style="margin-top: 2.5rem;">
+        <h2 id="issues-adopted-title">Issues adopted by maintainers</h2>
+        <p class="contrib-note" style="margin-top: 0.4rem;">CI and security issues I reported that maintainers fixed and shipped directly.</p>
+        <ul class="contrib-list" role="list">
+          <li class="card contrib">
+            <div class="contrib-top">
+              <a class="repo-name" href="https://github.com/modelcontextprotocol/rust-sdk">modelcontextprotocol/rust-sdk</a>
+              <span class="status status-merged">Fixed by maintainer <time datetime="2026-12-17">17 Dec 2026</time></span>
+            </div>
+            <h3 class="contrib-title"><a href="https://github.com/modelcontextprotocol/rust-sdk/issues/1611">#1611 ci: set persist-credentials: false on actions/checkout in ci.yml</a></h3>
+            <p class="contrib-summary">Reported missing <code>persist-credentials: false</code> on <code>actions/checkout</code> steps in <code>ci.yml</code>. Maintainer patched all 14 checkout steps in <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1664">PR #1664</a> and closed the issue as completed.</p>
+            <p class="contrib-meta">Opened <time datetime="2026-12-09">9 Dec 2026</time> · Closed <time datetime="2026-12-17">17 Dec 2026</time></p>
+          </li>
+        </ul>
+      </section>
       <p class="contrib-note">Measured CI savings appear only where I have verified them from run history. The status of each pull request is checked against GitHub every day.</p>
     </section>
   </main>
