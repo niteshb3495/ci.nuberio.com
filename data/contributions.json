@@ -1,7 +1,7 @@
 {
   "_comment": "Source list for the 'Open-source contributions' section on /open-source/. 'summary' and 'saving' are written by hand and never changed by the script; status, merged, dates and 'last_checked' are refreshed by scripts/update_contributions.py from the public GitHub API. Set 'saving' only to a measured figure verified in oss-fixes/evidence/. Bat is left empty on purpose until the rerun around 20 Dec 2026.",
   "author": "niteshb3495",
-  "last_checked": "2026-12-22",
+  "last_checked": "2026-12-23",
   "contributions": [
     {
       "repo": "sharkdp/bat",
@@ -85,6 +85,18 @@
       "merged": null,
       "closed": null,
       "last_updated": "2026-12-18"
+    },
+    {
+      "repo": "kovidgoyal/kitty",
+      "number": 11168,
+      "url": "https://github.com/kovidgoyal/kitty/pull/11168",
+      "summary": "Cancel a pull request’s older in-progress CI and CodeQL run when a new commit is pushed, while pushes to master and scheduled runs keep unique concurrency groups.",
+      "saving": "",
+      "title": "CI: Cancel superseded pull request runs",
+      "status": "In review",
+      "merged": null,
+      "closed": null,
+      "last_updated": "2026-12-23"
     }
   ]
 }
