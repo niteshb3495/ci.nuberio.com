@@ -93,8 +93,8 @@
       "summary": "Cancel a pull request’s older in-progress CI and CodeQL run when a new commit is pushed, while pushes to master and scheduled runs keep unique concurrency groups.",
       "saving": "",
       "title": "CI: Cancel superseded pull request runs",
-      "status": "In review",
-      "merged": null,
+      "status": "Merged",
+      "merged": "2026-12-23",
       "closed": null,
       "last_updated": "2026-12-23"
     }
