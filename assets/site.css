@@ -422,6 +422,9 @@ main[id], section[id] { scroll-margin-top: 4.5rem; }
 .price-list h3 { font-size: 1.25rem; }
 .price-line { margin-top: .35rem; font-size: 1.0625rem; }
 .price-list p + p { margin-top: .35rem; }
+.price-list p + ul.price-included { margin-top: .35rem; }
+.price-included { padding-left: 1.25rem; list-style: disc; }
+.price-included li + li { margin-top: .25rem; }
 .fine-print { margin-top: .75rem; color: var(--muted-foreground); font-size: .9375rem; }
 .secondary-heading { font-size: 1.375rem; }
 .secondary-text { color: var(--muted-foreground); }
