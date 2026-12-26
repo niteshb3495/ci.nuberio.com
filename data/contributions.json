@@ -1,7 +1,7 @@
 {
   "_comment": "Source list for the 'Open-source contributions' section on /open-source/. 'summary' and 'saving' are written by hand and never changed by the script; status, merged, dates and 'last_checked' are refreshed by scripts/update_contributions.py from the public GitHub API. Set 'saving' only to a measured figure verified in oss-fixes/evidence/. Bat is left empty on purpose until the rerun around 20 Dec 2026.",
   "author": "niteshb3495",
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-26",
   "contributions": [
     {
       "repo": "sharkdp/bat",
@@ -34,10 +34,10 @@
       "summary": "Update outdated actions/checkout references (v3 and master) to v4 and replace the deprecated ::set-output command with $GITHUB_OUTPUT.",
       "saving": "",
       "title": "CI: update deprecated checkout refs and replace set-output",
-      "status": "In review",
-      "merged": null,
+      "status": "Merged",
+      "merged": "2026-12-26",
       "closed": null,
-      "last_updated": "2026-12-13"
+      "last_updated": "2026-12-26"
     },
     {
       "repo": "phoenixframework/phoenix_live_view",
