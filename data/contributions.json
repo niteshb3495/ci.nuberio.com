@@ -1,7 +1,7 @@
 {
   "_comment": "Source list for the 'Open-source contributions' section on /open-source/. 'summary' and 'saving' are written by hand and never changed by the script; status, merged, dates and 'last_checked' are refreshed by scripts/update_contributions.py from the public GitHub API. Set 'saving' only to a measured figure verified in oss-fixes/evidence/. Bat is left empty on purpose until the rerun around 20 Dec 2026.",
   "author": "niteshb3495",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "contributions": [
     {
       "repo": "sharkdp/bat",
@@ -109,6 +109,18 @@
       "merged": null,
       "closed": null,
       "last_updated": "2026-12-28"
+    },
+    {
+      "repo": "date-fns/date-fns",
+      "number": 4758,
+      "url": "https://github.com/date-fns/date-fns/pull/4758",
+      "summary": "Run the Browser tests workflow on ubuntu-24.04, because ubuntu-latest now uses Ubuntu 26.04, which the repository’s Playwright 1.60.0 does not support.",
+      "saving": "",
+      "title": "ci: run Browser tests on ubuntu-24.04",
+      "status": "In review",
+      "merged": null,
+      "closed": null,
+      "last_updated": "2026-12-30"
     }
   ]
 }
