@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="See what the CI sprint report covers, from severity-ranked findings to before-and-after measurements.">
+  <meta name="description" content="This example covers one GitHub Actions workflow in the open-source project sharkdp/bat. This is an open-source contribution, not a paid client engagement.">
   <title>Sample report | Nuberio</title>
   <link rel="canonical" href="https://ci.nuberio.com/sample-report/">
   <link rel="icon" href="../assets/icon.png" type="image/png">
@@ -45,32 +45,90 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="wrap hero" aria-labelledby="report-title">
-      <h1 id="report-title">Sample report</h1>
-      <p class="lede">This outline shows what I include in the CI sprint report. I’ll add a sample with real results later.</p>
-      <dl class="measure report-outline flow-gap">
-        <div>
-          <dt>Summary</dt>
-          <dd>The workflows I reviewed, the main problems and what changed.</dd>
+    <div class="wrap bat-report">
+      <header class="bat-report-header">
+        <h1 id="report-title">Sample report</h1>
+        <p class="lede">This example covers one GitHub Actions workflow in the open-source project sharkdp/bat.</p>
+        <p class="bat-report-disclosure"><strong>This is an open-source contribution, not a paid client engagement.</strong></p>
+      </header>
+
+      <section class="bat-report-section" aria-labelledby="bat-summary">
+        <h2 id="bat-summary">Summary</h2>
+        <div class="bat-report-bars">
+          <div class="bat-report-bar">
+            <div class="bat-report-bar-top"><span>Before the merge</span><span><strong>43.4%</strong> <span class="bat-report-meta">33 of 76 pairs</span></span></div>
+            <div class="bat-report-track" aria-hidden="true"><span style="width: 43.42%"></span></div>
+          </div>
+          <div class="bat-report-bar">
+            <div class="bat-report-bar-top"><span>After the merge</span><span><strong>1.7%</strong> <span class="bat-report-meta">1 of 59 pairs</span></span></div>
+            <div class="bat-report-track" aria-hidden="true"><span style="width: 1.69%"></span></div>
+          </div>
         </div>
-        <div>
-          <dt>Findings by severity</dt>
-          <dd>Evidence for each finding, its severity, and the effect on run time, reliability, cost or security.</dd>
-        </div>
-        <div>
-          <dt>Fixes</dt>
-          <dd>Links to the pull requests, what each one changes, and any work left open.</dd>
-        </div>
-        <div>
-          <dt>Before/after metrics</dt>
-          <dd>Comparable run durations, reruns and runner minutes where the data is available.</dd>
-        </div>
-        <div>
-          <dt>Method and limitations</dt>
-          <dd>The date ranges, run counts and filters I used, along with differences that could affect the comparison.</dd>
-        </div>
-      </dl>
-    </section>
+        <p>These figures show overlapping pull request runs in bat's CICD workflow. When a new commit was pushed, the previous commit's run could keep going alongside the new one. My fix, merged on 4 December 2026, cancels the older run.</p>
+      </section>
+
+      <section class="bat-report-section" aria-labelledby="bat-finding">
+        <h2 id="bat-finding">Finding: overlapping pull request runs</h2>
+        <p>On 4 December 2026, one run started at 07:37 IST. A second run for a different commit on the same branch started 41 seconds later. Both ran to completion. This report covers only the CICD workflow.</p>
+        <ul class="bat-report-links" role="list">
+          <li><a href="https://github.com/sharkdp/bat/actions/runs/47249075046"><span>First overlapping run</span> <span class="bat-report-meta">GitHub</span></a></li>
+          <li><a href="https://github.com/sharkdp/bat/actions/runs/47249164931"><span>Second overlapping run</span> <span class="bat-report-meta">GitHub</span></a></li>
+        </ul>
+      </section>
+
+      <section class="bat-report-section" aria-labelledby="bat-fix">
+        <h2 id="bat-fix">Fix</h2>
+        <p>The merged pull request, sharkdp/bat #4191, added a concurrency rule to <code>.github/workflows/CICD.yml</code>. A new run cancels an in-progress run only when it is triggered by a <code>pull_request</code> event. This change does not alter the jobs in each run.</p>
+        <pre class="bat-report-code"><code>concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}</code></pre>
+        <ul class="bat-report-links" role="list">
+          <li><a href="https://github.com/sharkdp/bat/pull/4191/files"><span>Changes in bat pull request #4191</span> <span class="bat-report-meta">GitHub</span></a></li>
+        </ul>
+      </section>
+      <section class="bat-report-section" aria-labelledby="bat-comparison">
+        <h2 id="bat-comparison">Before and after</h2>
+        <table class="bat-report-table" aria-labelledby="bat-comparison">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pull request runs</th><td data-label="Before">140</td><td data-label="After">199</td></tr>
+            <tr><th scope="row">Overlapping runs</th><td data-label="Before">43.4% (33/76)</td><td data-label="After">1.7% (1/59)</td></tr>
+            <tr><th scope="row">Superseded runs cancelled</th><td data-label="Before">1</td><td data-label="After">70</td></tr>
+            <tr><th scope="row">Median run duration</th><td data-label="Before">12.6 min</td><td data-label="After">12.7 min</td></tr>
+            <tr><th scope="row">Success rate of executed runs</th><td data-label="Before">87.7% (121/138)</td><td data-label="After">85.0% (108/127)</td></tr>
+            <tr><th scope="row">Pull request runs rerun</th><td data-label="Before">5</td><td data-label="After">1</td></tr>
+            <tr><th scope="row">Cancelled non-pull-request runs</th><td data-label="Before">0 of 28</td><td data-label="After">0 of 25</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="bat-report-section" aria-labelledby="bat-savings">
+        <h2 id="bat-savings">Estimated runner minutes saved</h2>
+        <p class="bat-report-caption">Estimates only. These are not billed usage or money saved.</p>
+        <table class="bat-report-table bat-report-numeric" aria-labelledby="bat-savings">
+          <thead><tr><th scope="col">Cancelled runs</th><th scope="col">Runs</th><th scope="col">Runner minutes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bot branches on 5 December 2026</th><td data-label="Runs">38</td><td data-label="Runner minutes">3,160</td></tr>
+            <tr><th scope="row">Other branches</th><td data-label="Runs">32</td><td data-label="Runner minutes">2,273</td></tr>
+            <tr class="bat-report-total"><th scope="row">Total</th><td data-label="Runs">70</td><td data-label="Runner minutes">5,433</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="bat-report-section" aria-labelledby="bat-method">
+        <h2 id="bat-method">Method and limitations</h2>
+        <p>I compared public GitHub Actions data from 21 November 2026, 05:17 IST, to 4 December 2026, 08:38 IST, with data from the merge at that time until 17 December 2026, 12:00 IST. Each period is 13.1 days.</p>
+        <ul class="bat-report-bullets">
+          <li>An overlap means a newer run started before the older run on the same repository and branch was last updated.</li>
+          <li>I excluded runs waiting for approval, runs with no jobs, and pairs involving a cancelled run.</li>
+          <li>Including the runs with no jobs after the merge gives 2 overlapping pairs out of 60 (3.3%).</li>
+          <li>A cancelled run is superseded if a newer run on its branch was created by the time it ended, allowing two minutes.</li>
+          <li>Duration and success rate include executed runs that succeeded or failed, and exclude cancellations.</li>
+          <li>Savings compare each cancelled run with the median runner time of successful runs in the 30 days before the merge.</li>
+          <li>Pull request activity increased between the two periods. This is an observation, not a controlled experiment.</li>
+        </ul>
+      </section>
+    </div>
   </main>
   <footer class="site-footer">
     <p class="wrap">© 2026 Nitesh Bhavsar · <a href="https://nuberio.com/">Nuberio</a> · Pune, India · <a href="../privacy/">Privacy</a></p>

@@ -581,3 +581,67 @@ main[id], section[id] { scroll-margin-top: 4.5rem; }
 @media (min-width: 48rem) {
   .home-results-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 }
+
+/* Bat sample report */
+.bat-report { max-width: 56rem; padding-block: 3rem 4rem; }
+.bat-report-disclosure {
+  margin-top: 1.25rem;
+  padding: .875rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand-teal);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+}
+.bat-report-section { margin-top: 2.75rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.bat-report-section h2 { font-size: 1.5rem; line-height: 1.25; }
+.bat-report-caption { color: var(--muted-foreground); }
+.bat-report code { font-family: var(--mono); font-size: .8125rem; overflow-wrap: anywhere; }
+.bat-report-bars {
+  display: grid; gap: 1rem; padding: 1.125rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+}
+.bat-report-bar-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .375rem; font-size: .9375rem; }
+.bat-report-meta { color: var(--muted-foreground); font-size: .8125rem; }
+.bat-report-track { height: .75rem; overflow: hidden; border-radius: 999px; background: var(--muted); }
+.bat-report-track > span { display: block; height: 100%; min-width: 3px; border-radius: 999px; background: var(--brand-teal); }
+.bat-report-links { display: grid; gap: .75rem; padding: 0; list-style: none; margin: 0; }
+.bat-report-links a {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem;
+  padding: .875rem 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); color: var(--link); font-weight: 500;
+}
+.bat-report-code {
+  margin: 0; padding: 1rem; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); color: var(--foreground); line-height: 1.6;
+}
+.bat-report-table { width: 100%; border-collapse: collapse; background: var(--card); font-size: .9375rem; line-height: 1.45; table-layout: fixed; }
+.bat-report-table th, .bat-report-table td { padding: .75rem .875rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.bat-report-table thead th { background: var(--muted); font-weight: 600; }
+.bat-report-table tbody th { font-weight: 500; }
+.bat-report-table th:first-child { width: 40%; }
+.bat-report-numeric th:first-child { width: 50%; }
+.bat-report-numeric th:not(:first-child), .bat-report-numeric td { text-align: right; }
+.bat-report-total th, .bat-report-total td { font-weight: 700; }
+.bat-report-bullets { margin: 0; padding-left: 1.25rem; list-style: disc; }
+.bat-report-bullets li + li { margin-top: .5rem; }
+@media (min-width: 40rem) {
+  .bat-report { padding-block: 4rem 5rem; }
+  .bat-report-section h2 { font-size: 1.75rem; }
+  .bat-report-links { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+}
+@media (max-width: 39.99rem) {
+  .bat-report-table, .bat-report-table tbody { display: block; }
+  .bat-report-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bat-report-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--border); }
+  .bat-report-table th, .bat-report-table td { padding: .375rem .75rem; border-bottom: 0; }
+  .bat-report-table tbody tr th:first-child { grid-column: 1 / -1; width: auto; padding-top: .75rem; font-weight: 600; }
+  .bat-report-table.bat-report-numeric tbody tr th:first-child { width: auto; }
+  .bat-report-numeric td { text-align: left; }
+  .bat-report-links a { display: block; }
+  .bat-report-links .bat-report-meta { margin-left: .5rem; white-space: nowrap; }
+  .bat-report-table th, .bat-report-table td { overflow-wrap: normal; }
+  .bat-report-table td { padding-bottom: .75rem; }
+  .bat-report-table td::before { content: attr(data-label); display: block; color: var(--muted-foreground); font-size: .75rem; font-weight: 400; }
+}
