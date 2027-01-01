@@ -2,8 +2,9 @@
 """Refresh the "Open-source contributions" list on /open-source/.
 
 Reads the curated list in data/contributions.json, asks the public GitHub REST
-API for each pull request's current state (unauthenticated, no token, no AI),
-and rewrites the block between the contributions markers in
+API for each pull request's current state (no AI), using GITHUB_TOKEN when set
+or unauthenticated public requests otherwise, and rewrites the block between
+the contributions markers in
 open-source/index.html. Order: Merged, then In review, then Closed.
 
 Standard library only. If any request fails, nothing is written (exit 1), so
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
@@ -35,14 +37,16 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 
 
 def fetch_pr(repo: str, number: int) -> dict:
-    req = urllib.request.Request(
-        API.format(repo=repo, number=number),
-        headers={
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "ci.nuberio.com-contributions",
-        },
-    )
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "ci.nuberio.com-contributions",
+    }
+    req = urllib.request.Request(API.format(repo=repo, number=number), headers=headers)
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        # Don't forward the token if the API redirects to another host.
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
 

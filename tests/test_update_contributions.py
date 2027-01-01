@@ -1,10 +1,13 @@
 """Offline tests for scripts/update_contributions.py (no network)."""
+import contextlib
 import copy
+import io
 import json
 import sys
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -86,6 +89,47 @@ class RenderTests(unittest.TestCase):
         self.assertIn(uc.START, page)
         self.assertIn(uc.END, page)
         self.assertEqual(uc.splice(page, uc.render(self.data)), page, "page is out of sync with data/contributions.json")
+
+
+class FetchTests(unittest.TestCase):
+    def fetch(self):
+        response = io.BytesIO(json.dumps(pr("open")).encode())
+        with mock.patch.object(uc.urllib.request, "urlopen") as urlopen:
+            urlopen.return_value.__enter__.return_value = response
+            result = uc.fetch_pr("sharkdp/bat", 4191)
+        self.assertEqual(result["state"], "open")
+        return urlopen.call_args.args[0]
+
+    def test_sends_token_when_set(self):
+        out = io.StringIO()
+        err = io.StringIO()
+        with mock.patch.dict(uc.os.environ, {"GITHUB_TOKEN": "test-token"}):
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                req = self.fetch()
+        self.assertEqual(req.get_header("Authorization"), "Bearer test-token")
+        self.assertNotIn("test-token", out.getvalue() + err.getvalue())
+
+    def test_unauthenticated_when_token_missing_or_empty(self):
+        for value in (None, "", "  "):
+            with self.subTest(value=value), mock.patch.dict(uc.os.environ, {}, clear=False):
+                if value is None:
+                    uc.os.environ.pop("GITHUB_TOKEN", None)
+                else:
+                    uc.os.environ["GITHUB_TOKEN"] = value
+                req = self.fetch()
+                self.assertFalse(req.has_header("Authorization"))
+                self.assertEqual(req.get_header("Accept"), "application/vnd.github+json")
+
+    def test_regeneration_preserves_measured_results_and_chart(self):
+        page = uc.PAGE.read_text(encoding="utf-8")
+        data = json.loads(uc.DATA.read_text(encoding="utf-8"))
+        out = uc.splice(page, uc.render(data))
+        a = page.index("<!-- results:start")
+        b = page.index("<!-- results:end -->")
+        results = page[a:b]
+        self.assertIn("kovidgoyal/kitty #11168", results)
+        self.assertIn("summary-overlap-before-after.webp", results)
+        self.assertIn(results, out)
 
 
 if __name__ == "__main__":

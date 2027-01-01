@@ -1,5 +1,5 @@
 # Rebuilds the "Open-source contributions" list on /open-source/ once a day.
-# Reads the public GitHub REST API without a token and uses no AI. The only
+# Reads the public GitHub REST API with the built-in token and uses no AI. The only
 # write is a commit of the regenerated data and page back to the branch this
 # workflow runs on, made with the built-in GITHUB_TOKEN. It does not deploy.
 #
@@ -26,7 +26,7 @@ jobs:
       contents: write # commit the rebuilt list; nothing else is written
     steps:
       - name: Check out this branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: true
 
@@ -34,6 +34,8 @@ jobs:
         run: python3 -m unittest discover -s tests
 
       - name: Refresh pull request statuses from the public GitHub API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_contributions.py
 
       - name: Commit the rebuilt list if it changed
